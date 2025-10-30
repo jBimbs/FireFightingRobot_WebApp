@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RescuBot Controller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>RescuBot Controller</h1>
+
+  <div id="connection">
+    <select id="mode">
+      <option value="wifi">Wi-Fi</option>
+      <option value="bluetooth">Bluetooth</option>
+    </select>
+    <button onclick="connect()">Connect</button>
+  </div>
+
+  <div id="status">Status: Not Connected</div>
+
+  <div class="toggle-wrapper">
+    <span>Control Mode:</span>
+    <div class="slider-toggle" onclick="toggleJoystick()">
+        <div id="slider" class="slider-circle"></div>
+    </div>
+    <span id="mode-label">D-Pad</span>
+    </div>
+
+
+  <div id="joystick-container">
+    <div id="joystick">
+      <div id="stick"></div>
+    </div>
+  </div>
+
+  <div id="dpad" class="grid">
+    <div></div>
+    <button onclick="sendCommand('F')">↑</button>
+    <div></div>
+
+    <button onclick="sendCommand('L')">←</button>
+    <button onclick="sendCommand('S')">⏹</button>
+    <button onclick="sendCommand('R')">→</button>
+
+    <div></div>
+    <button onclick="sendCommand('B')">↓</button>
+    <div></div>
+  </div>
+
+  <div class="actions">
+    <button onclick="sendCommand('P')">Pump</button>
+    <button onclick="sendCommand('T')">Servo</button>
+    <button onclick="sendCommand('Z')">Alert</button>
+    <button onclick="sendCommand('A')">Auto</button>
+    <button onclick="sendCommand('M')">Manual</button>
+  </div>
+
+  <footer>
+    RescuBot Controller v1.0
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
